@@ -28,6 +28,18 @@ body{margin:0;background:var(--error-paper);color:var(--error-ink);font-family:s
 
 /* Self-contained shared header/footer fallback for static 404 hosts. */
 .site-header{display:block;background:linear-gradient(110deg,#63bfd6,#8bd8e7);color:#102e38;box-shadow:0 4px 18px #07526b22}.header-inner{width:min(94%,1200px);min-height:54px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand img{width:126px;height:auto;display:block}.nav{display:flex;align-items:center;gap:8px}.nav a{color:#102e38;text-decoration:none!important;font-size:15px;font-weight:750;padding:5px 10px;border-radius:999px}.nav a:hover,.nav a:focus-visible{background:#ffffff80}.menu-toggle{display:none;background:transparent;border:1px solid #174e60;border-radius:10px;padding:6px 10px;font:inherit;font-weight:700;color:inherit}.site-footer{display:block;background:#122830;color:#d3e8ed;text-align:center;padding:34px 8% 22px}.footer-inner{width:min(80%,900px);margin:auto}.footer-logo{width:150px;height:auto;filter:brightness(1.08);margin-bottom:12px}.footer-about{max-width:680px;margin:0 auto 20px}.footer-about p{margin:0;color:#c1d6dc}.copyright{font-size:.82rem;color:#9fbac2;margin-top:16px}@media(max-width:700px){.header-inner{width:92%;min-height:48px}.brand img{width:112px}.menu-toggle{display:block}.nav{display:none;position:absolute;z-index:10;left:0;right:0;top:48px;padding:12px;background:#8bd8e7;box-shadow:0 12px 18px #123b4822;border-radius:0 0 14px 14px;align-items:stretch;flex-direction:column}.nav.is-open{display:flex}.nav a{padding:9px 12px;border-radius:10px}.footer-inner{width:100%}}
+
+/* Keep the standalone GitHub Pages error header in sync with the shared header. */
+.site-header{position:sticky;top:0;z-index:100}
+.site-header .header-inner{width:min(96%,1440px);min-width:0;min-height:76px;gap:clamp(12px,2vw,28px)}
+.site-header .brand img{width:clamp(112px,10vw,132px)}
+.site-header .nav{flex:1;justify-content:flex-end;gap:clamp(3px,.65vw,10px);min-width:0}
+.site-header .nav a{color:#fff;font-size:clamp(17px,1.26vw,21px);line-height:1.25;white-space:nowrap;padding:8px clamp(5px,.45vw,8px);text-align:center;text-shadow:-1.3px 0 #4d9bb7,1.3px 0 #4d9bb7,0 -1.3px #4d9bb7,0 1.3px #4d9bb7,-1px -1px #4d9bb7,1px -1px #4d9bb7,-1px 1px #4d9bb7,1px 1px #4d9bb7,0 2px 3px #4d9bb733;transition:background-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.site-header .nav a:hover,.site-header .nav a:focus-visible,.site-header .nav a[aria-current=page]{color:#fff;background:#ffffff35;box-shadow:inset 0 0 0 1px #ffffff55}
+.site-header .nav a:hover,.site-header .nav a:focus-visible{transform:translateY(-1px)}
+.menu-toggle{color:#fff;border-color:#ffffffa0}
+@media(max-width:900px){.site-header .header-inner{min-height:70px;width:94%;gap:14px}.site-header .brand img{width:116px}.site-header .nav{gap:2px}.site-header .nav a{font-size:16px;padding:7px 4px}}
+@media(max-width:700px){.site-header .header-inner{min-height:60px;width:92%;gap:12px}.site-header .brand img{width:108px}.menu-toggle{display:block}.site-header .nav{display:none;position:absolute;z-index:110;left:0;right:0;top:60px;padding:12px;background:#70c5d9;box-shadow:0 12px 18px #123b4822;border-radius:0 0 14px 14px;align-items:stretch;flex-direction:column;gap:8px}.site-header .nav.is-open{display:flex}.site-header .nav a{font-size:17px;padding:10px 12px;text-align:left;white-space:normal}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head>
