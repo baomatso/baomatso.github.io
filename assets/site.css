@@ -142,3 +142,95 @@ a:focus-visible {
 .site-header .nav a{font-size:clamp(17px,1.26vw,21px);text-shadow:-1.3px 0 #4d9bb7,1.3px 0 #4d9bb7,0 -1.3px #4d9bb7,0 1.3px #4d9bb7,-1px -1px #4d9bb7,1px -1px #4d9bb7,-1px 1px #4d9bb7,1px 1px #4d9bb7,0 2px 3px #4d9bb733}
 @media(max-width:900px){.site-header .nav a{font-size:16px}}
 @media(max-width:700px){.site-header .nav a{font-size:17px}}
+/* More noticeable blog card hover and keyboard focus feedback. */
+.blog-card{position:relative;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;background:#eff9fa}
+.blog-card:hover,.blog-card:focus-within{transform:translateY(-6px);border-color:#64bfd4;box-shadow:0 16px 34px #07516f24;background:#f7fdfe}
+.blog-card>img{transition:transform .28s ease,filter .28s ease}
+.blog-card:hover>img,.blog-card:focus-within>img{transform:scale(1.025);filter:saturate(1.08)}
+.blog-card h2 a:focus-visible,.blog-card .read-more:focus-visible{outline:3px solid #2aa8c6;outline-offset:4px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.blog-card,.blog-card>img{transition:none}.blog-card:hover,.blog-card:focus-within{transform:none}.blog-card:hover>img,.blog-card:focus-within>img{transform:none}}
+
+/* Improve link visibility across article, breadcrumb, and blog card content. */
+.article-wrap a,
+.blog-card a,
+.breadcrumbs a,
+.related a {
+  color: #007fa6;
+  font-weight: 600;
+}
+.article-wrap a:hover,
+.article-wrap a:focus-visible,
+.blog-card a:hover,
+.blog-card a:focus-visible,
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible,
+.related a:hover,
+.related a:focus-visible {
+  color: #056987;
+}
+
+/* Override the more specific paragraph-link rule so article links are visibly brighter. */
+.article-wrap p a,
+.article-wrap li a,
+.article-wrap blockquote a {
+  color: #007fa6 !important;
+  font-weight: 700;
+}
+.article-wrap p a:hover,
+.article-wrap p a:focus-visible,
+.article-wrap li a:hover,
+.article-wrap li a:focus-visible,
+.article-wrap blockquote a:hover,
+.article-wrap blockquote a:focus-visible {
+  color: #056987 !important;
+}
+
+/* Increase article-link brightness for clear contrast against body copy. */
+.article-wrap p a,
+.article-wrap li a,
+.article-wrap blockquote a {
+  color: #0099c6 !important;
+}
+.article-wrap p a:hover,
+.article-wrap p a:focus-visible,
+.article-wrap li a:hover,
+.article-wrap li a:focus-visible,
+.article-wrap blockquote a:hover,
+.article-wrap blockquote a:focus-visible {
+  color: #007ca5 !important;
+}
+
+.footer-hashtags {
+  margin: 12px auto 0;
+  color: #c1d6dc;
+  font-size: .9rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.footer-hashtags strong { color: #72d9f1; }
+
+
+/* Contrast correction for content links. */
+.article-wrap p a,
+.article-wrap li a,
+.article-wrap blockquote a,
+.blog-card a,
+.breadcrumbs a,
+.related a {
+  color: #00799d !important;
+  font-weight: 700;
+}
+.article-wrap p a:hover,
+.article-wrap p a:focus-visible,
+.article-wrap li a:hover,
+.article-wrap li a:focus-visible,
+.article-wrap blockquote a:hover,
+.article-wrap blockquote a:focus-visible,
+.blog-card a:hover,
+.blog-card a:focus-visible,
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible,
+.related a:hover,
+.related a:focus-visible {
+  color: #005f7f !important;
+}
