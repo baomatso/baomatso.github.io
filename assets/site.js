@@ -1,7 +1,49 @@
 (() => {
-  const legacyPrivacyPaths = ['/quyen-rieng-tu-tren-Internet', '/quyen-rieng-tu-tren-Internet.html'];
-  if (legacyPrivacyPaths.includes(location.pathname.replace(/\/$/, ''))) {
-    location.replace('/quyen-rieng-tu-tren-internet/');
+  const path = location.pathname.replace(/\/$/, '');
+  if (/^\/quyen-rieng-tu-tren-Internet(\.html)?$/.test(path)) {
+    location.replace('/quyen-rieng-tu-tren-internet/' + location.search + location.hash);
     return;
   }
-const header=document.querySelector('[data-header]');const footer=document.querySelector('[data-footer]');const path=location.pathname.replace(/\/+$/, '').split('/').pop()||'index.html';const article=path!=='index.html';const current=path==='bao-mat-tai-khoan'?'account':path==='bao-ve-danh-tinh'?'identity':path==='nhan-dien-lua-dao'?'fraud':path==='quyen-rieng-tu-tren-internet'?'privacy':path==='quyen-truy-cap-ung-dung'?'access':path==='kiem-tra-quyen-ung-dung'?'check':path==='blog'?'blog':'home';if(header){header.innerHTML=`<header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="Baomatso - Trang chủ"><img src="assets/baomatso-logo.png" width="500" height="380" alt="Baomatso" title="Baomatso" subject="Logo thương hiệu Baomatso"></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">☰</span></button><nav class="nav" id="primary-nav" aria-label="Điều hướng chính"><a href="/" ${current==='home'?'aria-current="page"':''}>TRANG CHỦ</a><a href="/quyen-truy-cap-ung-dung/" ${current==='access'?'aria-current="page"':''}>Quyền Truy Cập</a><a href="/quyen-rieng-tu-tren-internet" ${current==='privacy'?'aria-current="page"':''}>Quyền Riêng Tư</a><a href="/nhan-dien-lua-dao" ${current==='fraud'?'aria-current="page"':''}>Nhận Diện Lừa Đảo</a><a href="/bao-ve-danh-tinh" ${current==='identity'?'aria-current="page"':''}>Bảo Vệ Danh Tính</a><a href="/bao-mat-tai-khoan" ${current==='account'?'aria-current="page"':''}>Bảo Mật Tài Khoản</a><a href="/blog/" ${current==='blog'?'aria-current="page"':''}>Blog</a></nav></div></header>`;const b=header.querySelector('.menu-toggle'),n=header.querySelector('.nav');b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));n.classList.toggle('is-open',!open)});}if(footer){footer.innerHTML=`<footer class="site-footer"><div class="footer-inner"><a href="/" aria-label="Baomatso - Trang chủ"><img class="footer-logo" src="assets/baomatso-logo.png" width="500" height="380" alt="Baomatso" title="Baomatso" subject="Logo chân trang Baomatso"></a><div class="footer-about"><p>Chuyên trang cung cấp kiến thức về an toàn thông tin, quyền riêng tư và bảo vệ tài khoản trực tuyến. Nội dung hướng dẫn nhận diện dấu hiệu lừa đảo, quản lý quyền truy cập ứng dụng và bảo vệ dữ liệu cá nhân, giúp người đọc hình thành thói quen sử dụng Internet thận trọng hơn.</p><p class="footer-hashtags"><strong>Hashtag:</strong> #Baomatso; #AnToanThongTin; #QuyenRiengTu; #BaoMatTaiKhoan; #BaoMatThietBi; #NhanDienLuaDao; #BaoVeDanhTinh; #QuyenTruyCapUngDung; #QuyenRiengTuInternet</p></div><div class="copyright">© 2026 Baomatso · Nội dung tham khảo dành cho game thủ Việt</div></div></footer>`;}if(article){document.querySelectorAll('.article-wrap').forEach(el=>el.classList.add('has-breadcrumb'));}const backTop=document.createElement('button');backTop.className='back-to-top';backTop.type='button';backTop.setAttribute('aria-label','Trở về đầu trang');backTop.innerHTML='<span aria-hidden="true">↑</span>';document.body.appendChild(backTop);backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));const toggleBackTop=()=>backTop.classList.toggle('is-visible',window.scrollY>320);window.addEventListener('scroll',toggleBackTop,{passive:true});toggleBackTop();})();
+  // Old bookmarks may arrive through the static host's 404 page.
+  const legacy = path.match(/^\/([a-z0-9-]+)\.html$/);
+  if (legacy && [
+    "bao-mat-tai-khoan",
+    "bao-ve-danh-tinh",
+    "blog",
+    "dau-vet-ky-thuat-so",
+    "kiem-tra-quyen-ung-dung",
+    "nhan-dien-lua-dao",
+    "quyen-rieng-tu-tren-internet",
+    "quyen-truy-cap-ung-dung",
+    "quyen-vi-tri"
+].includes(legacy[1])) {
+    location.replace('/' + legacy[1] + '/' + location.search + location.hash);
+    return;
+  }
+  const button = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  function setMenu(open) {
+    button.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+  button.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!button.contains(event.target)) setMenu(false);
+  });
+  const top = document.createElement('button');
+  top.className = 'back-to-top';
+  top.type = 'button';
+  top.setAttribute('aria-label', 'Trở về đầu trang');
+  top.textContent = '↑';
+  document.body.append(top);
+  top.addEventListener('click', () => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}));
+  const update = () => top.classList.toggle('is-visible', window.scrollY > 320);
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
