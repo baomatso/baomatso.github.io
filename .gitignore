@@ -1,3 +1,5 @@
-/article/
-*.docx
+article/
+articles/
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
 .DS_Store
